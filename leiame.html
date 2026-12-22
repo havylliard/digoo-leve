@@ -32,7 +32,7 @@
   <p class="sub">Leitor leve de temperatura para o display digital de water coolers<br>
   Desenvolvido por <strong>@Havylliard</strong>, da <a href="https://8bits.tec.br">8bits.tec.br</a></p>
 
-  <h2>Por que este projeto existe</h2>
+  <h2>🔥 Por que este projeto existe</h2>
   <p>O aplicativo original, <strong>DIGOO Display</strong>, é um programa Electron de aproximadamente
   325 MB, feito para atender várias marcas e modelos de uma mesma plataforma white-label.
   Para quem só quer ver a temperatura do processador em um display de dois dígitos, ele é pesado demais.</p>
@@ -54,7 +54,14 @@
   </ul>
   <p>É a mesma função, sem a plataforma inteira rodando junto.</p>
 
-  <h2>Fotos reais do teste</h2>
+  <div class="destaque" style="border-left-color:#ff5252">
+    <p><strong>🚨 Isso é defeito conhecido.</strong> Segundo relatos de usuários, a própria
+    marca que vende esses displays reconhece o problema de consumo no Reclame Aqui,
+    mas nunca cobra conserto do vendedor white-label que fornece o aplicativo.
+    Enquanto a correção oficial não vem, este leitor resolve pelo lado do usuário.</p>
+  </div>
+
+  <h2>📸 Fotos reais do teste</h2>
   <p>Estas são fotos do PC onde o problema foi investigado e o leitor leve foi testado.</p>
   <div class="fotos">
     <figure>
@@ -75,8 +82,14 @@
     </figure>
   </div>
 
-  <h2>Como instalar</h2>
+  <h2>🛠️ Como instalar</h2>
   <p>Requisitos: Windows x64, display USB HID <code>VID_5131&amp;PID_2007</code> e permissão de administrador.</p>
+  <div class="destaque" style="border-left-color:#ffb300">
+    <p><strong>⚠️ Atenção:</strong> antes de abrir o leitor, desinstale o DIGOO Display
+    original ou tire ele da inicialização do Windows. Se os dois rodarem juntos,
+    brigam pelo mesmo display: o número oscila, pisca e pode apagar. O instalador
+    pergunta e faz isso por você, com backup.</p>
+  </div>
   <ol>
     <li>Baixe o repositório (botão verde <strong>Code</strong> → <strong>Download ZIP</strong>) e extraia a pasta.</li>
     <li>Abra a pasta <code>instalador</code>, clique com o botão direito em <strong>instalar.bat</strong> e escolha <strong>Executar como administrador</strong>.</li>
@@ -87,7 +100,7 @@
   <p>Para remover, execute <code>instalador\desinstalar.ps1</code> como administrador.
   O log fica em <code>C:\DigooLeve\DigooLeve.log</code>.</p>
 
-  <h2>Compatibilidade confirmada</h2>
+  <h2>✅ Compatibilidade confirmada</h2>
   <ul>
     <li>Windows x64;</li>
     <li>display USB HID <code>VID_5131&amp;PID_2007</code>;</li>
@@ -98,7 +111,7 @@
   Eles ainda precisam ser testados antes de serem anunciados como compatíveis.
   Se o seu modelo for diferente, abra uma issue informando o código USB do display.</p>
 
-  <h2>O que encontramos investigando o aplicativo original</h2>
+  <h2>🔎 O que encontramos investigando o aplicativo original</h2>
   <p>Nada aqui é chute: tudo abaixo foi lido no código do próprio aplicativo instalado
   (<code>resources\app.asar</code>), durante a investigação que deu origem a este projeto.</p>
   <ul>
@@ -137,7 +150,7 @@
   e quem só quer a temperatura no display paga o preço em memória. Aqui, cada modelo entra só depois
   de testado de verdade.</p>
 
-  <h2>RGB/neon da placa e ventoinhas sincronizadas</h2>
+  <h2>🌈 RGB/neon da placa e ventoinhas sincronizadas</h2>
   <p>O display de temperatura é uma coisa; o <strong>RGB/neon da placa</strong> e as
   <strong>ventoinhas</strong> são outra — e esse leitor não comanda nenhum dos dois.
   Para essa parte funcionar, é fiação:</p>
@@ -167,7 +180,7 @@
     </figure>
   </div>
 
-  <h2>Importante</h2>
+  <h2>⚠️ Importante</h2>
   <div class="destaque">
     <p>Não execute este leitor ao mesmo tempo que o aplicativo original. Os dois enviam valores
     para o mesmo display e o número passa a oscilar.</p>
@@ -175,14 +188,14 @@
     É uma implementação própria que conversa com o hardware.</p>
   </div>
 
-  <h2>Créditos</h2>
+  <h2>🙏 Créditos</h2>
   <ul>
     <li>Desenvolvimento: <strong>@Havylliard</strong></li>
     <li>Empresa: <a href="https://8bits.tec.br">8bits.tec.br</a></li>
     <li>Leitura de sensores: <a href="https://github.com/LibreHardwareMonitor/LibreHardwareMonitor">LibreHardwareMonitor</a></li>
   </ul>
 
-  <h2>Licença</h2>
+  <h2>📄 Licença</h2>
   <p>Este projeto é software livre, distribuído sob a <a href="LICENSE">licença MIT</a>.
   Você pode usar, copiar, modificar e redistribuir, mantendo o aviso de copyright e a licença.</p>
 

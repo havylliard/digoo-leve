@@ -9,7 +9,7 @@ aplicativo **DIGOO Display** e plataformas white-label equivalentes.
 
 Desenvolvido por **@Havylliard**, da **[8bits.tec.br](https://8bits.tec.br)**.
 
-## Por que este projeto existe
+## 🔥 Por que este projeto existe
 
 O aplicativo original é um programa Electron de aproximadamente 325 MB, feito
 para atender várias marcas e modelos de uma mesma plataforma. Para quem só
@@ -30,24 +30,37 @@ Este leitor faz somente o necessário:
 
 É a mesma função, sem a plataforma inteira rodando junto.
 
-## Fotos reais do teste
+
+> [!CAUTION]
+> **Isso é defeito conhecido.** Segundo relatos de usuários, a própria marca que
+> vende esses displays reconhece o problema de consumo no Reclame Aqui, mas nunca
+> cobra conserto do vendedor white-label que fornece o aplicativo. Enquanto a
+> correção oficial não vem, este leitor resolve pelo lado do usuário.
+
+## 📸 Fotos reais do teste
 
 <p align="center">
-  <img src="imgs/display-funcionando.jpg" width="300" alt="Display do water cooler funcionando com o leitor leve">
+  <img src="imgs/display-funcionando.jpg?v=2" width="300" alt="Display do water cooler funcionando com o leitor leve">
   <img src="imgs/app-original-monitor.png" width="420" alt="Monitor de hardware do aplicativo original">
 </p>
 <p align="center"><em>Esquerda: display funcionando com o leitor leve. Direita: monitor do aplicativo original.</em></p>
 
 <p align="center">
-  <img src="imgs/placa-display.jpg" width="260" alt="Placa do display do water cooler">
-  <img src="imgs/placa-bomba-leds.jpg" width="260" alt="Placa da bomba e dos LEDs do water cooler">
+  <img src="imgs/placa-display.jpg?v=2" width="260" alt="Placa do display do water cooler">
+  <img src="imgs/placa-bomba-leds.jpg?v=2" width="260" alt="Placa da bomba e dos LEDs do water cooler">
 </p>
 <p align="center"><em>Placas abertas durante a investigação: display e bomba/LEDs compartilham a mesma placa.</em></p>
 
-## Como instalar
+## 🛠️ Como instalar
 
 Requisitos: Windows x64, display USB HID `VID_5131&PID_2007` e permissão de
 administrador.
+
+> [!WARNING]
+> **Antes de abrir o leitor, desinstale o DIGOO Display original ou tire ele da
+> inicialização do Windows.** Se os dois rodarem juntos, brigam pelo mesmo
+> display: o número oscila, pisca e pode apagar. O instalador pergunta e faz
+> isso por você, com backup do que foi removido.
 
 1. Baixe este repositório (botão verde **Code** → **Download ZIP**) e extraia a pasta.
 2. Abra a pasta `instalador`, clique com o botão direito em **`instalar.bat`**
@@ -67,7 +80,7 @@ o leitor, apaga a tarefa agendada e a pasta `C:\DigooLeve`.
 
 O log fica em `C:\DigooLeve\DigooLeve.log` e registra a temperatura exibida.
 
-## Compatibilidade confirmada
+## ✅ Compatibilidade confirmada
 
 - Windows x64;
 - display USB HID `VID_5131&PID_2007`;
@@ -79,7 +92,7 @@ diferentes. Eles ainda precisam ser testados antes de serem anunciados como
 compatíveis. Se o seu modelo for diferente, abra uma issue informando o código
 USB do display.
 
-## O que encontramos investigando o aplicativo original
+## 🔎 O que encontramos investigando o aplicativo original
 
 Nada aqui é chute: tudo abaixo foi lido no código do próprio aplicativo
 instalado (`resources\app.asar`), durante a investigação que deu origem a
@@ -124,7 +137,7 @@ este projeto.
 mundo ao mesmo tempo, e quem só quer a temperatura no display paga o preço
 em memória. Aqui, cada modelo entra só depois de testado de verdade.
 
-## RGB/neon da placa e ventoinhas sincronizadas
+## 🌈 RGB/neon da placa e ventoinhas sincronizadas
 
 O display de temperatura é uma coisa; o **RGB/neon da placa** e as
 **ventoinhas** são outra — e esse leitor não comanda nenhum dos dois. Para
@@ -155,7 +168,7 @@ constantes, para resolver o RGB/neon da placa.
 coletes de memória, barras de luz, placas de luz e outros equipamentos com
 interface de 5V 3 pinos para o 6 pinos do ventilador/controladora.
 
-## Importante
+## ⚠️ Importante
 
 Não execute este leitor ao mesmo tempo que o aplicativo original. Os dois
 enviam valores para o mesmo display e o número passa a oscilar.
@@ -163,13 +176,13 @@ enviam valores para o mesmo display e o número passa a oscilar.
 Este projeto não redistribui código, arquivos ou recursos do aplicativo
 original. É uma implementação própria que conversa com o hardware.
 
-## Créditos
+## 🙏 Créditos
 
 - Desenvolvimento: **@Havylliard**
 - Empresa: **[8bits.tec.br](https://8bits.tec.br)**
 - Leitura de sensores: [LibreHardwareMonitor](https://github.com/LibreHardwareMonitor/LibreHardwareMonitor)
 
-## Licença
+## 📄 Licença
 
 Este projeto é software livre, distribuído sob a [licença MIT](LICENSE).
 Você pode usar, copiar, modificar e redistribuir, mantendo o aviso de
