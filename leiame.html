@@ -20,7 +20,7 @@
   code { background:#0d1f3c; padding:2px 7px; border-radius:6px; color:#9fd8ff; }
   .fotos { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px; margin:24px 0; }
   figure { margin:0; background:#0d1f3c; border:1px solid #1d3a5f; border-radius:12px; overflow:hidden; }
-  figure img { display:block; width:100%; height:320px; object-fit:cover; }
+  figure img { display:block; width:100%; height:280px; object-fit:cover; object-position:center; }
   figcaption { padding:12px 16px; color:#cfe9ff; font-size:.95rem; }
   footer { margin-top:56px; text-align:center; color:#8fb6d9; font-size:.95rem; }
 </style>
@@ -74,6 +74,18 @@
       <figcaption>A placa da bomba e dos LEDs, que compartilha a placa com o display.</figcaption>
     </figure>
   </div>
+
+  <h2>Como instalar</h2>
+  <p>Requisitos: Windows x64, display USB HID <code>VID_5131&amp;PID_2007</code> e permissão de administrador.</p>
+  <ol>
+    <li>Baixe o repositório (botão verde <strong>Code</strong> → <strong>Download ZIP</strong>) e extraia a pasta.</li>
+    <li>Abra a pasta <code>instalador</code>, clique com o botão direito em <strong>instalar.bat</strong> e escolha <strong>Executar como administrador</strong>.</li>
+    <li>O instalador confere o display, instala o LibreHardwareMonitor, compila o leitor em <code>C:\DigooLeve</code>, cria a tarefa de inicialização no logon e já liga o display.</li>
+    <li>Ele pergunta antes de tirar o aplicativo original da inicialização, com backup em <code>C:\DigooLeve\backup-inicializacao.txt</code>. Não rode os dois ao mesmo tempo.</li>
+    <li>Reinicie o PC pra conferir: após o login, o display volta sozinho.</li>
+  </ol>
+  <p>Para remover, execute <code>instalador\desinstalar.ps1</code> como administrador.
+  O log fica em <code>C:\DigooLeve\DigooLeve.log</code>.</p>
 
   <h2>Compatibilidade confirmada</h2>
   <ul>

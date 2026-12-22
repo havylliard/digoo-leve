@@ -32,13 +32,40 @@ Este leitor faz somente o necessário:
 
 ## Fotos reais do teste
 
-![Display do water cooler funcionando com o leitor leve](imgs/display-funcionando.jpg)
+<p align="center">
+  <img src="imgs/display-funcionando.jpg" width="300" alt="Display do water cooler funcionando com o leitor leve">
+  <img src="imgs/app-original-monitor.png" width="420" alt="Monitor de hardware do aplicativo original">
+</p>
+<p align="center"><em>Esquerda: display funcionando com o leitor leve. Direita: monitor do aplicativo original.</em></p>
 
-![Monitor de hardware do aplicativo original](imgs/app-original-monitor.png)
+<p align="center">
+  <img src="imgs/placa-display.jpg" width="260" alt="Placa do display do water cooler">
+  <img src="imgs/placa-bomba-leds.jpg" width="260" alt="Placa da bomba e dos LEDs do water cooler">
+</p>
+<p align="center"><em>Placas abertas durante a investigação: display e bomba/LEDs compartilham a mesma placa.</em></p>
 
-![Placa do display do water cooler](imgs/placa-display.jpg)
+## Como instalar
 
-![Placa da bomba e dos LEDs do water cooler](imgs/placa-bomba-leds.jpg)
+Requisitos: Windows x64, display USB HID `VID_5131&PID_2007` e permissão de
+administrador.
+
+1. Baixe este repositório (botão verde **Code** → **Download ZIP**) e extraia a pasta.
+2. Abra a pasta `instalador`, clique com o botão direito em **`instalar.bat`**
+   e escolha **Executar como administrador**.
+3. O instalador confere o display, instala o LibreHardwareMonitor (leitura do
+   sensor), compila o leitor em `C:\DigooLeve`, cria a tarefa de inicialização
+   no logon e já liga o display.
+4. No meio do caminho ele pergunta se pode tirar o aplicativo original da
+   inicialização do Windows. Se aceitar, o que foi removido fica registrado em
+   `C:\DigooLeve\backup-inicializacao.txt`. **Não rode os dois ao mesmo tempo**:
+   os dois mandam valor pro mesmo display e o número oscila.
+5. Reinicie o PC pra conferir: após o login, o display volta sozinho com a
+   temperatura da CPU.
+
+Para remover, execute `instalador\desinstalar.ps1` como administrador: ele para
+o leitor, apaga a tarefa agendada e a pasta `C:\DigooLeve`.
+
+O log fica em `C:\DigooLeve\DigooLeve.log` e registra a temperatura exibida.
 
 ## Compatibilidade confirmada
 
@@ -117,12 +144,12 @@ essa parte funcionar, é fiação:
   adaptador** para ligar nela. Sem o adaptador, o conector não encaixa do
   jeito certo — não force.
 
-![Foto 1 — cabo Molex 12V](imgs/cabo-molex-12v.jpg)
+<p align="center"><img src="imgs/cabo-molex-12v.jpg" width="420" alt="Foto 1 — cabo Molex 12V"></p>
 
 **Foto 1 — cabo Molex 12V:** alimenta a bomba direto da fonte, com 12V
 constantes, para resolver o RGB/neon da placa.
 
-![Foto 2 — cabo de 5V 3 pinos para 6 pinos](imgs/cabo-adaptador-controladora-6-pinos.jpg)
+<p align="center"><img src="imgs/cabo-adaptador-controladora-6-pinos.jpg" width="420" alt="Foto 2 — cabo de 5V 3 pinos para 6 pinos"></p>
 
 **Foto 2 — cabo de 5V 3 pinos para 6 pinos:** transfere ventiladores ARGB,
 coletes de memória, barras de luz, placas de luz e outros equipamentos com
