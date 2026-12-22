@@ -9,6 +9,25 @@ aplicativo **DIGOO Display** e plataformas white-label equivalentes.
 
 Desenvolvido por **@Havylliard**, da **[8bits.tec.br](https://8bits.tec.br)**.
 
+## Water cooler Digoo não mostra a temperatura?
+
+O **digoo-leve** é um software gratuito e de código aberto para o display
+digital de temperatura (display numérico) de water cooler **DIGOO** com USB
+`VID_5131&PID_2007`. Ele substitui o app **DIGOO Display** e mostra a
+temperatura da CPU no visor da bomba, no Windows x64.
+
+Use se você procura por:
+
+- software / programa / driver para water cooler Digoo
+- Digoo Hydrocool 240mm: temperatura não aparece no display
+- display do water cooler apagado ou sem marcar temperatura
+- DIGOO Display pesado ou consumindo muita memória RAM
+- water cooler digital temperature display software / driver
+
+**English:** lightweight open-source replacement for the DIGOO Display app.
+Shows CPU temperature on Digoo AIO water cooler digital displays
+(USB HID 5131:2007) on Windows.
+
 ## 🔥 Por que este projeto existe
 
 O aplicativo original é um programa Electron de aproximadamente 325 MB, feito
@@ -46,8 +65,8 @@ Este leitor faz somente o necessário:
 <p align="center"><em>Esquerda: display funcionando com o leitor leve. Direita: monitor do aplicativo original.</em></p>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/havylliard/digoo-leve/main/imgs/placa-display.jpg" width="260" alt="Placa do display do water cooler">
-  <img src="https://raw.githubusercontent.com/havylliard/digoo-leve/main/imgs/placa-bomba-leds.jpg" width="260" alt="Placa da bomba e dos LEDs do water cooler">
+  <img src="imgs/placa-display.jpg?v=2" width="260" alt="Placa do display do water cooler">
+  <img src="imgs/placa-bomba-leds.jpg?v=2" width="260" alt="Placa da bomba e dos LEDs do water cooler">
 </p>
 <p align="center"><em>Placas abertas durante a investigação: display e bomba/LEDs compartilham a mesma placa.</em></p>
 
