@@ -46,8 +46,8 @@ Este leitor faz somente o necessário:
 <p align="center"><em>Esquerda: display funcionando com o leitor leve. Direita: monitor do aplicativo original.</em></p>
 
 <p align="center">
-  <img src="imgs/placa-display.jpg?v=2" width="260" alt="Placa do display do water cooler">
-  <img src="imgs/placa-bomba-leds.jpg?v=2" width="260" alt="Placa da bomba e dos LEDs do water cooler">
+  <img src="imgs/placa-display.jpg?v=3" width="260" alt="Placa do display do water cooler">
+  <img src="imgs/placa-bomba-leds.jpg?v=3" width="260" alt="Placa da bomba e dos LEDs do water cooler">
 </p>
 <p align="center"><em>Placas abertas durante a investigação: display e bomba/LEDs compartilham a mesma placa.</em></p>
 
