@@ -11,7 +11,7 @@ Desenvolvido por **@Havylliard**, da **[8bits.tec.br](https://8bits.tec.br)**.
 
 ## Water cooler Digoo não mostra a temperatura?
 
-O **digoo-leve** é um software gratuito e de código aberto para o display
+O **digoo-leve** (DigooLeve) é um software gratuito e de código aberto para o display
 digital de temperatura (display numérico) de water cooler **DIGOO** com USB
 `VID_5131&PID_2007`. Ele substitui o app **DIGOO Display** e mostra a
 temperatura da CPU no visor da bomba, no Windows x64.
