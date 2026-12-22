@@ -206,3 +206,14 @@ original. É uma implementação própria que conversa com o hardware.
 Este projeto é software livre, distribuído sob a [licença MIT](LICENSE).
 Você pode usar, copiar, modificar e redistribuir, mantendo o aviso de
 copyright e a licença.
+
+## 🔍 Termos relacionados
+
+Water cooler Digoo Hydrocool 240mm, display de temperatura, tela de
+temperatura, visor numérico, aplicativo / software / programa leve substituto,
+download de driver, USB HID, VID_5131, PID_2007, 5131:2007, DIGOO Display
+pesado, consumo de memória RAM alto, display apagado, temperatura não aparece,
+AIO cooler digital display, CPU temperature display Windows, programa leve
+para water cooler, alternativas ao app oficial (Round5 Boreah, Rise Mode,
+Husky e outros white-label usam plataformas parecidas, mas este leitor é
+provado no display DIGOO VID_5131&PID_2007).
