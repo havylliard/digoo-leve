@@ -1,0 +1,149 @@
+# Digoo — by @Havylliard
+
+<p align="center">
+  <img src="assets/digoo-logo-8b.png" width="180" alt="Logo Digoo 8b">
+</p>
+
+Leitor leve de temperatura para o display digital de water coolers que usam o
+aplicativo **DIGOO Display** e plataformas white-label equivalentes.
+
+Desenvolvido por **@Havylliard**, da **[8bits.tec.br](https://8bits.tec.br)**.
+
+## Por que este projeto existe
+
+O aplicativo original é um programa Electron de aproximadamente 325 MB, feito
+para atender várias marcas e modelos de uma mesma plataforma. Para quem só
+quer ver a temperatura do processador em um display de dois dígitos, ele é
+pesado demais.
+
+Em um caso real, o aplicativo original chegou a usar **3.056 MB de RAM em
+3 processos**, com comportamento de vazamento de memória, apenas para mostrar
+a temperatura da CPU no water cooler.
+
+Este leitor faz somente o necessário:
+
+- lê a temperatura da CPU com o LibreHardwareMonitor;
+- suaviza a leitura para o número não oscilar a cada segundo;
+- envia o valor ao display USB a cada 200 ms;
+- inicia automaticamente no logon do Windows;
+- usa aproximadamente **3,3 MB de RAM** no PC em que foi testado.
+
+É a mesma função, sem a plataforma inteira rodando junto.
+
+## Fotos reais do teste
+
+![Display do water cooler funcionando com o leitor leve](imgs/display-funcionando.jpg)
+
+![Monitor de hardware do aplicativo original](imgs/app-original-monitor.png)
+
+![Placa do display do water cooler](imgs/placa-display.jpg)
+
+![Placa da bomba e dos LEDs do water cooler](imgs/placa-bomba-leds.jpg)
+
+## Compatibilidade confirmada
+
+- Windows x64;
+- display USB HID `VID_5131&PID_2007`;
+- usage page HID `0xFF00`;
+- display numérico de temperatura do water cooler.
+
+Outros modelos da mesma plataforma usam códigos USB e formatos de pacote
+diferentes. Eles ainda precisam ser testados antes de serem anunciados como
+compatíveis. Se o seu modelo for diferente, abra uma issue informando o código
+USB do display.
+
+## O que encontramos investigando o aplicativo original
+
+Nada aqui é chute: tudo abaixo foi lido no código do próprio aplicativo
+instalado (`resources\app.asar`), durante a investigação que deu origem a
+este projeto.
+
+- O aplicativo é uma **plataforma white-label chinesa**: o mesmo programa
+  atende várias marcas com a logo trocada. No código aparecem **DIGOO,
+  DIGOO_new, DIGOO_Display, darkFlash, COUGAR_Digital** e referências a
+  **MSI e Thermaltake (TT)** nos comentários da lista de displays, além de
+  uma classe própria para dispositivos **Aigo** e da origem
+  **LOVINGCOOL_Display** na configuração da DIGOO.
+- A lista de displays HID compatíveis (`hidWhiteList`) traz o controlador
+  `VID 20785` (0x5131) com **PIDs de 8199 a 8208**. O modelo testado neste
+  projeto é o **PID 8199** (`VID_5131&PID_2007`).
+- Existe uma lista separada para a COUGAR (`COUGAR_Digital_HID_WHITE_LIST`),
+  com **PIDs de 8209 a 8213** e os modelos comentados no código: **LQX Liquid
+  Cooler** e **FRZ 813, FRZ 612, FRZ 412 e FRZ 410 Air Cooler**.
+- O envio ao display tem **quatro formatos de pacote** no código: o
+  **padrão** (o do modelo testado aqui), `isNewHID` (quando a usage page é
+  12), `isFirstPlayer` (PIDs 8207 e um controlador 4791/4097) e `isYCC`
+  (controlador 6700/17229 com usage page 65281).
+- No formato padrão, o pacote começa com
+  `[1, 0, 1, 2, temperatura inteira, decimais, ...]` e carrega também
+  utilização, potência, clock, fan, data/hora e modo de exibição — mesmo
+  quando o display só mostra dois dígitos. O envio é repetido a cada
+  **200 ms**; se parar de enviar, o display apaga.
+- A configuração da DIGOO no código é `hidOnly: true`, só para o display
+  `20785/8199`: o aplicativo **não comanda o neon/anel de LED** desse modelo.
+  O controle de luz que existe no código (`LightClass`) é para outro
+  dispositivo, serial USB `1A86:8040`, de outra família de produtos.
+- O aplicativo original é **Electron** (app.asar de aproximadamente 325 MB),
+  usa **koffi** para chamar DLLs do Windows, **sharp** para imagem e lê
+  sensores com `SystemInfos.exe` + `HWiNFO32/64.dll` na pasta
+  `resources\main\SDK`. A interface tem tradução `zhCN`, confirmando a
+  origem chinesa da plataforma.
+- Testando o display do modelo 8199: valores acima de 99 são **limitados a
+  99** pelo firmware, e mudar os campos de modo de exibição ou os bytes de
+  cabeçalho não muda o desenho. Ou seja, esse painel **só sabe desenhar
+  número de temperatura** — não existe modo letra.
+
+É por isso que este projeto existe: a plataforma foi feita para atender todo
+mundo ao mesmo tempo, e quem só quer a temperatura no display paga o preço
+em memória. Aqui, cada modelo entra só depois de testado de verdade.
+
+## RGB/neon da placa e ventoinhas sincronizadas
+
+O display de temperatura é uma coisa; o **RGB/neon da placa** e as
+**ventoinhas** são outra — e esse leitor não comanda nenhum dos dois. Para
+essa parte funcionar, é fiação:
+
+- **RGB/neon apagado:** precisa de um **cabo adaptador Molex 12V** alimentando
+  a bomba direto da fonte. Quando a bomba divide o terra com o sinal de 5V do
+  neon, a corrente da bomba atrapalha esse sinal e o neon não acende junto com
+  o display. Com a bomba recebendo 12V constantes direto da fonte, o caminho
+  do neon fica livre. Confira se o adaptador é mesmo o modelo **12V** (não um
+  redutor de 5V/7V) e faça a troca com o **PC desligado**.
+- **Ventoinhas acompanhando o resto do PC:** precisa de uma **controladora
+  de 3 pinos**. É ela que faz as ventoinhas do water cooler ficarem
+  correspondentes com as outras ventoinhas do computador, em vez de cada uma
+  girar/acender por conta própria.
+- **Sua controladora é de 6 pinos?** Então precisa também do **cabo
+  adaptador** para ligar nela. Sem o adaptador, o conector não encaixa do
+  jeito certo — não force.
+
+![Foto 1 — cabo Molex 12V](imgs/cabo-molex-12v.jpg)
+
+**Foto 1 — cabo Molex 12V:** alimenta a bomba direto da fonte, com 12V
+constantes, para resolver o RGB/neon da placa.
+
+![Foto 2 — cabo de 5V 3 pinos para 6 pinos](imgs/cabo-adaptador-controladora-6-pinos.jpg)
+
+**Foto 2 — cabo de 5V 3 pinos para 6 pinos:** transfere ventiladores ARGB,
+coletes de memória, barras de luz, placas de luz e outros equipamentos com
+interface de 5V 3 pinos para o 6 pinos do ventilador/controladora.
+
+## Importante
+
+Não execute este leitor ao mesmo tempo que o aplicativo original. Os dois
+enviam valores para o mesmo display e o número passa a oscilar.
+
+Este projeto não redistribui código, arquivos ou recursos do aplicativo
+original. É uma implementação própria que conversa com o hardware.
+
+## Créditos
+
+- Desenvolvimento: **@Havylliard**
+- Empresa: **[8bits.tec.br](https://8bits.tec.br)**
+- Leitura de sensores: [LibreHardwareMonitor](https://github.com/LibreHardwareMonitor/LibreHardwareMonitor)
+
+## Licença
+
+Este projeto é software livre, distribuído sob a [licença MIT](LICENSE).
+Você pode usar, copiar, modificar e redistribuir, mantendo o aviso de
+copyright e a licença.

@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Digoo — by @Havylliard</title>
+<style>
+  body { margin:0; font-family:Segoe UI, Arial, sans-serif; background:#081226; color:#e8f4ff; line-height:1.65; }
+  main { max-width:860px; margin:0 auto; padding:48px 24px 64px; }
+  .logo { display:block; width:180px; margin:0 auto 24px; }
+  h1 { text-align:center; margin:0 0 8px; font-size:2.4rem; }
+  .sub { text-align:center; color:#9fd8ff; margin:0 0 36px; }
+  h2 { color:#00e5ff; margin-top:40px; border-bottom:1px solid #1d3a5f; padding-bottom:8px; }
+  a { color:#00ffb3; }
+  .destaque { background:#0d1f3c; border:1px solid #1d3a5f; border-left:5px solid #00ffb3; border-radius:12px; padding:18px 22px; }
+  .numeros { display:flex; gap:16px; flex-wrap:wrap; margin:24px 0; }
+  .numero { flex:1; min-width:220px; background:#0d1f3c; border:1px solid #1d3a5f; border-radius:12px; padding:20px; text-align:center; }
+  .numero strong { display:block; font-size:2rem; color:#ffb300; }
+  .numero.verde strong { color:#00ffb3; }
+  code { background:#0d1f3c; padding:2px 7px; border-radius:6px; color:#9fd8ff; }
+  .fotos { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px; margin:24px 0; }
+  figure { margin:0; background:#0d1f3c; border:1px solid #1d3a5f; border-radius:12px; overflow:hidden; }
+  figure img { display:block; width:100%; height:320px; object-fit:cover; }
+  figcaption { padding:12px 16px; color:#cfe9ff; font-size:.95rem; }
+  footer { margin-top:56px; text-align:center; color:#8fb6d9; font-size:.95rem; }
+</style>
+</head>
+<body>
+<main>
+  <img class="logo" src="data:image/png;base64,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" alt="Logo Digoo 8b">
+  <h1>Digoo — by @Havylliard</h1>
+  <p class="sub">Leitor leve de temperatura para o display digital de water coolers<br>
+  Desenvolvido por <strong>@Havylliard</strong>, da <a href="https://8bits.tec.br">8bits.tec.br</a></p>
+
+  <h2>Por que este projeto existe</h2>
+  <p>O aplicativo original, <strong>DIGOO Display</strong>, é um programa Electron de aproximadamente
+  325 MB, feito para atender várias marcas e modelos de uma mesma plataforma white-label.
+  Para quem só quer ver a temperatura do processador em um display de dois dígitos, ele é pesado demais.</p>
+  <p>Em um caso real, o aplicativo original chegou a usar <strong>3.056 MB de RAM em 3 processos</strong>,
+  com comportamento de vazamento de memória, apenas para mostrar a temperatura da CPU no water cooler.</p>
+
+  <div class="numeros">
+    <div class="numero"><strong>3.056 MB</strong>aplicativo original<br>3 processos</div>
+    <div class="numero verde"><strong>3,3 MB</strong>Digoo — by @Havylliard<br>1 processo</div>
+  </div>
+
+  <p>Este leitor faz somente o necessário:</p>
+  <ul>
+    <li>lê a temperatura da CPU com o LibreHardwareMonitor;</li>
+    <li>suaviza a leitura para o número não oscilar a cada segundo;</li>
+    <li>envia o valor ao display USB a cada 200 ms;</li>
+    <li>inicia automaticamente no logon do Windows;</li>
+    <li>usa aproximadamente <strong>3,3 MB de RAM</strong> no PC em que foi testado.</li>
+  </ul>
+  <p>É a mesma função, sem a plataforma inteira rodando junto.</p>
+
+  <h2>Fotos reais do teste</h2>
+  <p>Estas são fotos do PC onde o problema foi investigado e o leitor leve foi testado.</p>
+  <div class="fotos">
+    <figure>
+      <img src="imgs/display-funcionando.jpg" alt="Display do water cooler mostrando a temperatura">
+      <figcaption>O display do water cooler funcionando com o leitor leve, mostrando a temperatura da CPU.</figcaption>
+    </figure>
+    <figure>
+      <img src="imgs/app-original-monitor.png" alt="Monitor de hardware do aplicativo original">
+      <figcaption>O monitor do aplicativo original, com os sensores do processador que ele lia.</figcaption>
+    </figure>
+    <figure>
+      <img src="imgs/placa-display.jpg" alt="Placa do display do water cooler">
+      <figcaption>A placa do display, aberta durante a investigação da fiação e do neon.</figcaption>
+    </figure>
+    <figure>
+      <img src="imgs/placa-bomba-leds.jpg" alt="Placa da bomba e dos LEDs do water cooler">
+      <figcaption>A placa da bomba e dos LEDs, que compartilha a placa com o display.</figcaption>
+    </figure>
+  </div>
+
+  <h2>Compatibilidade confirmada</h2>
+  <ul>
+    <li>Windows x64;</li>
+    <li>display USB HID <code>VID_5131&amp;PID_2007</code>;</li>
+    <li>usage page HID <code>0xFF00</code>;</li>
+    <li>display numérico de temperatura do water cooler.</li>
+  </ul>
+  <p>Outros modelos da mesma plataforma usam códigos USB e formatos de pacote diferentes.
+  Eles ainda precisam ser testados antes de serem anunciados como compatíveis.
+  Se o seu modelo for diferente, abra uma issue informando o código USB do display.</p>
+
+  <h2>O que encontramos investigando o aplicativo original</h2>
+  <p>Nada aqui é chute: tudo abaixo foi lido no código do próprio aplicativo instalado
+  (<code>resources\app.asar</code>), durante a investigação que deu origem a este projeto.</p>
+  <ul>
+    <li>O aplicativo é uma <strong>plataforma white-label chinesa</strong>: o mesmo programa atende
+    várias marcas com a logo trocada. No código aparecem <strong>DIGOO, DIGOO_new, DIGOO_Display,
+    darkFlash, COUGAR_Digital</strong> e referências a <strong>MSI e Thermaltake (TT)</strong> nos
+    comentários da lista de displays, além de uma classe própria para dispositivos <strong>Aigo</strong>
+    e da origem <strong>LOVINGCOOL_Display</strong> na configuração da DIGOO.</li>
+    <li>A lista de displays HID compatíveis (<code>hidWhiteList</code>) traz o controlador
+    <code>VID 20785</code> (0x5131) com <strong>PIDs de 8199 a 8208</strong>. O modelo testado neste
+    projeto é o <strong>PID 8199</strong> (<code>VID_5131&amp;PID_2007</code>).</li>
+    <li>Existe uma lista separada para a COUGAR (<code>COUGAR_Digital_HID_WHITE_LIST</code>), com
+    <strong>PIDs de 8209 a 8213</strong> e os modelos comentados no código: <strong>LQX Liquid Cooler</strong>
+    e <strong>FRZ 813, FRZ 612, FRZ 412 e FRZ 410 Air Cooler</strong>.</li>
+    <li>O envio ao display tem <strong>quatro formatos de pacote</strong> no código:
+    o <strong>padrão</strong> (o do modelo testado aqui), <code>isNewHID</code> (quando a usage page é 12),
+    <code>isFirstPlayer</code> (PIDs 8207 e um controlador 4791/4097) e <code>isYCC</code>
+    (controlador 6700/17229 com usage page 65281).</li>
+    <li>No formato padrão, o pacote começa com <code>[1, 0, 1, 2, temperatura inteira, decimais, ...]</code>
+    e carrega também utilização, potência, clock, fan, data/hora e modo de exibição — mesmo quando o
+    display só mostra dois dígitos. O envio é repetido a cada <strong>200 ms</strong>; se parar de enviar,
+    o display apaga.</li>
+    <li>A configuração da DIGOO no código é <code>hidOnly: true</code>, só para o display
+    <code>20785/8199</code>: o aplicativo <strong>não comanda o neon/anel de LED</strong> desse modelo.
+    O controle de luz que existe no código (<code>LightClass</code>) é para outro dispositivo,
+    serial USB <code>1A86:8040</code>, de outra família de produtos.</li>
+    <li>O aplicativo original é <strong>Electron</strong> (app.asar de aproximadamente 325 MB), usa
+    <strong>koffi</strong> para chamar DLLs do Windows, <strong>sharp</strong> para imagem e lê sensores com
+    <code>SystemInfos.exe</code> + <code>HWiNFO32/64.dll</code> na pasta <code>resources\main\SDK</code>.
+    A interface tem tradução <code>zhCN</code>, confirmando a origem chinesa da plataforma.</li>
+    <li>Testando o display do modelo 8199: valores acima de 99 são <strong>limitados a 99</strong> pelo
+    firmware, e mudar os campos de modo de exibição ou os bytes de cabeçalho não muda o desenho.
+    Ou seja, esse painel <strong>só sabe desenhar número de temperatura</strong> — não existe modo letra.</li>
+  </ul>
+  <p>É por isso que este projeto existe: a plataforma foi feita para atender todo mundo ao mesmo tempo,
+  e quem só quer a temperatura no display paga o preço em memória. Aqui, cada modelo entra só depois
+  de testado de verdade.</p>
+
+  <h2>RGB/neon da placa e ventoinhas sincronizadas</h2>
+  <p>O display de temperatura é uma coisa; o <strong>RGB/neon da placa</strong> e as
+  <strong>ventoinhas</strong> são outra — e esse leitor não comanda nenhum dos dois.
+  Para essa parte funcionar, é fiação:</p>
+  <ul>
+    <li><strong>RGB/neon apagado:</strong> precisa de um <strong>cabo adaptador Molex 12V</strong>
+    alimentando a bomba direto da fonte. Quando a bomba divide o terra com o sinal de 5V do
+    neon, a corrente da bomba atrapalha esse sinal e o neon não acende junto com o display.
+    Com a bomba recebendo 12V constantes direto da fonte, o caminho do neon fica livre.
+    Confira se o adaptador é mesmo o modelo <strong>12V</strong> (não um redutor de 5V/7V)
+    e faça a troca com o <strong>PC desligado</strong>.</li>
+    <li><strong>Ventoinhas acompanhando o resto do PC:</strong> precisa de uma
+    <strong>controladora de 3 pinos</strong>. É ela que faz as ventoinhas do water cooler
+    ficarem correspondentes com as outras ventoinhas do computador, em vez de cada uma
+    girar/acender por conta própria.</li>
+    <li><strong>Sua controladora é de 6 pinos?</strong> Então precisa também do
+    <strong>cabo adaptador</strong> para ligar nela. Sem o adaptador, o conector não encaixa
+    do jeito certo — não force.</li>
+  </ul>
+  <div class="fotos">
+    <figure>
+      <img src="imgs/cabo-molex-12v.jpg" alt="Cabo adaptador Molex 12V para 3 pinos">
+      <figcaption><strong>Foto 1 — cabo Molex 12V:</strong> alimenta a bomba direto da fonte, com 12V constantes, para resolver o RGB/neon da placa.</figcaption>
+    </figure>
+    <figure>
+      <img src="imgs/cabo-adaptador-controladora-6-pinos.jpg" alt="Cabo adaptador de 5V 3 pinos para 6 pinos">
+      <figcaption><strong>Foto 2 — cabo de 5V 3 pinos para 6 pinos:</strong> transfere ventiladores ARGB, coletes de memória, barras de luz, placas de luz e outros equipamentos com interface de 5V 3 pinos para o 6 pinos do ventilador/controladora.</figcaption>
+    </figure>
+  </div>
+
+  <h2>Importante</h2>
+  <div class="destaque">
+    <p>Não execute este leitor ao mesmo tempo que o aplicativo original. Os dois enviam valores
+    para o mesmo display e o número passa a oscilar.</p>
+    <p>Este projeto não redistribui código, arquivos ou recursos do aplicativo original.
+    É uma implementação própria que conversa com o hardware.</p>
+  </div>
+
+  <h2>Créditos</h2>
+  <ul>
+    <li>Desenvolvimento: <strong>@Havylliard</strong></li>
+    <li>Empresa: <a href="https://8bits.tec.br">8bits.tec.br</a></li>
+    <li>Leitura de sensores: <a href="https://github.com/LibreHardwareMonitor/LibreHardwareMonitor">LibreHardwareMonitor</a></li>
+  </ul>
+
+  <h2>Licença</h2>
+  <p>Este projeto é software livre, distribuído sob a <a href="LICENSE">licença MIT</a>.
+  Você pode usar, copiar, modificar e redistribuir, mantendo o aviso de copyright e a licença.</p>
+
+  <footer>Digoo — by @Havylliard · <a href="https://8bits.tec.br">8bits.tec.br</a></footer>
+</main>
+</body>
+</html>
